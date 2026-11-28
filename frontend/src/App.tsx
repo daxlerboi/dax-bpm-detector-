@@ -142,7 +142,7 @@ export default function App() {
               <div className="result-top"><div><p className="eyebrow">ANALYSIS COMPLETE</p><h2>Track analysis</h2></div><span className="success-tag"><CheckCircle2 size={14} /> COMPLETE</span></div>
               <div className="bpm-display"><strong>{result.bpm.toFixed(1)}</strong><span>BPM</span></div>
               <div className="key-result">
-                <div className="key-main"><span>DETECTED MUSICAL KEY</span><strong>{result.key_name}</strong><small>{result.mode === "major" ? "Major scale" : "Minor scale"}</small></div>
+                <div className="key-main"><span>DETECTED MUSICAL KEY</span><strong>{result.key_name}</strong><small>{result.mode === "major" ? "Major scale" : result.mode === "minor" ? "Minor scale" : "Not enough harmonic data"}</small></div>
                 <div className="camelot-badge"><span>CAMELOT</span><strong>{result.camelot}</strong><small>Harmonic mixing</small></div>
                 <div className="key-confidence"><span>KEY CONFIDENCE*</span><strong>{Math.round(result.key_confidence * 100)}%</strong></div>
               </div>
