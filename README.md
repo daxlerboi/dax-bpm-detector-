@@ -6,8 +6,12 @@ Upload an audio file to estimate its tempo (BPM), view a heuristic rhythm-confid
 
 ## Features
 - Audio upload: WAV, MP3, FLAC, OGG, M4A/AAC (codec support depends on FFmpeg/libsndfile).
-- Server-side BPM estimation using librosa onset strength and beat tracking.
+- Server-side BPM estimation combining librosa beat tracking with overlapping 30-second section tempograms.
+- Leading/trailing silence trimming before tempo estimation.
+- Robust median aggregation across track sections to reduce intro, breakdown, and outro bias.
+- Section-level tempo estimates and a tempo-stability indicator.
 - Half-time/double-time alternatives.
+- Configurable analysis duration (10 minutes by default).
 - Tap tempo with reset.
 - Browser audio preview.
 - File validation and configurable upload-size limit.
@@ -79,10 +83,18 @@ VITE_API_BASE_URL=http://127.0.0.1:8000
 `backend/.env`
 ```env
 MAX_UPLOAD_MB=40
+MAX_ANALYSIS_SECONDS=600
 CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ```
 
 No secrets are required. Real `.env` files are ignored by Git.
+
+## Backend tests
+Run from the `backend/` directory after installing requirements:
+```bash
+pytest -q
+```
+The regression suite generates known-tempo click tracks at 90, 100, 128, 140, and 174 BPM, plus a silence-rejection case. These tests validate synthetic steady rhythms; real mixed music should still be evaluated across genres and tempo changes.
 
 ## API
 `POST /api/analyze` accepts multipart field `file` (WAV, MP3, FLAC, OGG, M4A, AAC; 40 MB default).
