@@ -1,5 +1,57 @@
 # Dax BPM Detector
 
+A full-stack audio tempo detector built for music producers, DJs, and music enthusiasts. Upload a track to estimate its BPM, inspect tempo estimates across sections, compare half-time/double-time interpretations, or use the built-in tap-tempo tool.
+
+## Tech stack & tools
+
+**Languages**
+- TypeScript
+- Python
+- HTML5
+- CSS3
+
+**Frontend**
+- React 18
+- Vite 6
+- TypeScript 5.6
+- Lucide React for icons
+- HTML5 Audio for in-browser playback
+- Browser File API and object URLs for local file selection and preview
+
+**Backend & API**
+- Python 3.10–3.12
+- FastAPI
+- Uvicorn
+- REST API using multipart file uploads
+- python-multipart for upload handling
+- python-dotenv for environment configuration
+
+**Audio analysis & signal processing**
+- Librosa for audio loading, onset analysis, beat tracking, and tempo estimation
+- NumPy for numerical processing and aggregation
+- SoundFile for audio file reading and writing
+- FFmpeg (recommended) for broader audio codec support, especially MP3/M4A
+
+**Testing**
+- Pytest
+- Synthetic metronome/click-track regression tests at known BPM values
+- Silence-detection test
+
+**Development & project tooling**
+- npm for frontend dependencies and scripts
+- Python venv and pip for backend dependencies
+- Git and GitHub for version control and source hosting
+- Vite development server and production build
+
+**Architecture**
+- React + TypeScript single-page frontend
+- FastAPI backend for server-side audio analysis
+- HTTP POST /api/analyze endpoint
+- Configurable CORS, upload-size limit, and analysis-duration limit
+- No database, API keys, or paid third-party API required
+
+---
+
 A full-stack audio tempo detector built with **React + Vite + TypeScript** and **FastAPI + librosa**.
 
 Upload an audio file to estimate its tempo (BPM), view a heuristic rhythm-confidence score, inspect half-time/double-time alternatives, and use the built-in tap-tempo tool.
