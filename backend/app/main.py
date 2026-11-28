@@ -7,8 +7,8 @@ from app.routes.analysis import router as analysis_router
 load_dotenv()
 
 app = FastAPI(
-    title="Dax BPM Detector API",
-    description="Audio tempo analysis powered by librosa.",
+    title="Dax BPM & Key Detector API",
+    description="Audio tempo and musical-key analysis powered by librosa.",
     version="1.0.0",
 )
 
@@ -34,7 +34,7 @@ app.include_router(analysis_router, prefix="/api")
 
 @app.get("/")
 async def root():
-    return {"name": "Dax BPM Detector API", "docs": "/docs"}
+    return {"name": "Dax BPM & Key Detector API", "docs": "/docs"}
 
 
 @app.get("/api/health")
