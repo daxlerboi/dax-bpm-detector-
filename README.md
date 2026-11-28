@@ -37,7 +37,7 @@ A full-stack BPM and musical-key analyzer built for music producers, DJs, and mu
 - python-dotenv for environment configuration
 
 **Audio analysis & signal processing**
-- Librosa for audio loading, onset analysis, beat tracking, and tempo estimation
+- Librosa for audio loading, onset analysis, beat tracking, tempo estimation, harmonic separation, and CQT/STFT chroma key analysis
 - NumPy for numerical processing and aggregation
 - SoundFile for audio file reading and writing
 - FFmpeg (recommended) for broader audio codec support, especially MP3/M4A
@@ -62,9 +62,9 @@ A full-stack BPM and musical-key analyzer built for music producers, DJs, and mu
 
 ---
 
-A full-stack audio tempo detector built with **React + Vite + TypeScript** and **FastAPI + librosa**.
+A full-stack BPM and musical-key detector built with **React + Vite + TypeScript** and **FastAPI + librosa**.
 
-Upload an audio file to estimate its tempo (BPM), view a heuristic rhythm-confidence score, inspect half-time/double-time alternatives, and use the built-in tap-tempo tool.
+Upload an audio file to estimate its tempo (BPM), identify its likely musical key and Camelot code, inspect tempo/key alternatives, and use the built-in tap-tempo tool.
 
 ## Features
 - Audio upload: WAV, MP3, FLAC, OGG, M4A/AAC (codec support depends on FFmpeg/libsndfile).
