@@ -143,12 +143,18 @@ export default function App() {
               <div className="bpm-display"><strong>{result.bpm.toFixed(1)}</strong><span>BPM</span></div>
               <div className="result-meta">
                 <div><span>TRACK LENGTH</span><strong>{formatDuration(result.duration_seconds)}</strong></div>
-                <div><span>CONFIDENCE SCORE*</span><strong>{Math.round(result.confidence * 100)}%</strong></div>
+                <div><span>TEMPO STABILITY*</span><strong>{Math.round((result.tempo_stability ?? result.confidence) * 100)}%</strong></div>
               </div>
               <div className="confidence-track"><i style={{ width: `${result.confidence * 100}%` }} /></div>
               <p className="alternative-title">HALF / DOUBLE-TIME OPTIONS</p>
               <div className="alternatives">{result.alternatives.map((bpm) => <span key={bpm} className={bpm === result.bpm ? 'active' : ''}>{bpm.toFixed(1)} <small>BPM</small></span>)}</div>
-              <p className="result-footnote">*Confidence is a heuristic rhythm-consistency score, not a probability. {result.note}</p>
+              {result.section_tempos && result.section_tempos.length > 0 && (
+                <>
+                  <p className="alternative-title">TEMPO BY TRACK SECTION</p>
+                  <div className="alternatives">{result.section_tempos.map((bpm, index) => <span key={index}>{bpm.toFixed(1)} <small>BPM</small></span>)}</div>
+                </>
+              )}
+              <p className="result-footnote">*Tempo stability measures how consistently the sections agree; it is not a probability of correctness. {result.note}</p>
             </section>
           )}
         </section>
