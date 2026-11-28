@@ -4,6 +4,8 @@ from pathlib import Path
 import librosa
 import numpy as np
 
+from app.services.key import analyze_key
+
 SAMPLE_RATE = 22050
 HOP_LENGTH = 256
 MIN_BPM = 40.0
@@ -174,7 +176,10 @@ def analyze_audio(path: str) -> dict:
         round(normalized * 2, 1),
     })
 
+    key_result = analyze_key(y_trimmed, sr)
+
     return {
+        **key_result,
         "duration_seconds": round(float(len(y) / sr), 2),
         "bpm": round(normalized, 1),
         "raw_bpm": round(float(tracked_bpm if tracked_bpm > 0 else normalized), 1),
