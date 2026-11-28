@@ -1,3 +1,9 @@
+export interface KeyAlternative {
+  key_name: string
+  camelot: string
+  score: number
+}
+
 export interface AnalysisResult {
   filename: string
   duration_seconds: number
@@ -7,6 +13,14 @@ export interface AnalysisResult {
   alternatives: number[]
   section_tempos?: number[]
   tempo_stability?: number
+  key: string
+  mode: 'major' | 'minor'
+  key_name: string
+  camelot: string
+  key_confidence: number
+  key_alternatives: KeyAlternative[]
+  key_method: string
+  key_note: string
   method: string
   note: string
 }
