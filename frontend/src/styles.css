@@ -27,3 +27,15 @@ h1{font-size:clamp(42px,6vw,66px);line-height:1.02;letter-spacing:-.065em;margin
 footer{height:65px;border-top:1px solid #20222b;display:flex;align-items:center;justify-content:space-between;font-size:9px}.footer-heart{color:#b89cff;margin-left:4px}.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:800px){.app-shell{padding:0 22px}.hero{min-height:270px}.hero-art{width:240px;transform:scale(.8);margin-right:-25px}.workspace{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.app-shell{padding:0 15px}.topbar{height:65px}.topbar-right{font-size:8px}.hero{min-height:260px}.hero-copy{padding:38px 0}.hero-art{position:absolute;right:-105px;opacity:.3}.hero-copy>p{max-width:340px}.workspace{gap:14px}.main-panel{padding:17px}.side-column{grid-template-columns:1fr}.tap-card,.info-card{padding:18px}footer{font-size:8px;gap:10px}.bpm-display strong{font-size:65px}}
+
+/* BPM + musical key result panel */
+.key-result{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:18px;padding:16px;border:1px solid #403454;border-radius:11px;background:rgba(167,139,250,.07);margin:0 0 17px}
+.key-main,.camelot-badge,.key-confidence{display:flex;flex-direction:column;gap:5px}
+.key-main>span,.camelot-badge>span,.key-confidence>span{font:9px 'DM Mono',monospace;letter-spacing:.08em;color:#a49ab6}
+.key-main strong{font-size:25px;letter-spacing:-.04em;color:#e1d7ff}
+.key-main small,.camelot-badge small{font-size:10px;color:#898598}
+.camelot-badge{padding:8px 12px;border:1px solid #66518d;border-radius:9px;background:#29203b;align-items:center}
+.camelot-badge strong{font:700 23px 'DM Mono',monospace;color:#d6c5ff}
+.key-confidence{align-items:flex-end}
+.key-confidence strong{font:700 18px 'DM Mono',monospace;color:#c7b5ff}
+@media(max-width:560px){.key-result{grid-template-columns:1fr auto;gap:12px}.key-confidence{grid-column:1/-1;align-items:flex-start}.key-main strong{font-size:22px}}
