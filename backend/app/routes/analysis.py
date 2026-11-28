@@ -8,6 +8,7 @@ from app.services.bpm import analyze_audio
 router = APIRouter()
 ALLOWED_EXTENSIONS = {".wav", ".mp3", ".flac", ".ogg", ".m4a", ".aac"}
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "40"))
+MAX_ANALYSIS_SECONDS = int(os.getenv("MAX_ANALYSIS_SECONDS", "600"))
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 
 
