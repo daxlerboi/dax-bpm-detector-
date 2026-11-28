@@ -23,10 +23,24 @@ CAMELOT_MINOR = {
 }
 
 
+def _unknown_key(note: str = "Not enough harmonic information for a reliable key estimate.") -> dict:
+    return {
+        "key": None,
+        "mode": "unknown",
+        "key_name": "Unknown",
+        "camelot": "—",
+        "key_confidence": 0.0,
+        "key_alternatives": [],
+        "key_method": "harmonic CQT chroma + Krumhansl-Kessler profiles",
+        "key_note": note,
+    }
+
+
 def _correlation(profile: np.ndarray, chroma: np.ndarray) -> float:
     if np.std(profile) == 0 or np.std(chroma) == 0:
         return 0.0
-    return float(np.corrcoef(profile, chroma)[0, 1])
+    value = float(np.corrcoef(profile, chroma)[0, 1])
+    return value if np.isfinite(value) else 0.0
 
 
 def analyze_key(y: np.ndarray, sr: int = SAMPLE_RATE) -> dict:
@@ -36,20 +50,33 @@ def analyze_key(y: np.ndarray, sr: int = SAMPLE_RATE) -> dict:
     harmony, detuning, or frequent key changes can produce ambiguous results.
     """
     if y.size < sr * 5 or not np.isfinite(y).all():
-        raise ValueError("Not enough valid audio for musical-key analysis.")
+        return _unknown_key("Not enough valid audio for musical-key analysis.")
 
-    harmonic, _ = librosa.effects.hpss(y)
-    chroma = librosa.feature.chroma_cqt(
-        y=harmonic,
-        sr=sr,
-        hop_length=HOP_LENGTH,
-        fmin=librosa.note_to_hz("C1"),
-        n_chroma=12,
-    )
+    try:
+        harmonic, _ = librosa.effects.hpss(y)
+        try:
+            chroma = librosa.feature.chroma_cqt(
+                y=harmonic,
+                sr=sr,
+                hop_length=HOP_LENGTH,
+                fmin=librosa.note_to_hz("C1"),
+                n_chroma=12,
+            )
+        except Exception:
+            # STFT chroma is a lower-cost fallback for unusual or difficult audio.
+            chroma = librosa.feature.chroma_stft(
+                y=harmonic,
+                sr=sr,
+                hop_length=HOP_LENGTH,
+                n_chroma=12,
+            )
+    except Exception:
+        return _unknown_key()
+
     chroma_mean = np.mean(chroma, axis=1)
     total = float(np.sum(chroma_mean))
     if not np.isfinite(chroma_mean).all() or total <= 1e-8:
-        raise ValueError("Not enough harmonic information to estimate a musical key.")
+        return _unknown_key()
     chroma_mean = chroma_mean / total
 
     candidates = []
