@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Pytest-Testing-0A9EDC?logo=pytest&logoColor=white" alt="Pytest" />
 </p>
 
-A full-stack audio tempo detector built for music producers, DJs, and music enthusiasts. Upload a track to estimate its BPM, inspect tempo estimates across sections, compare half-time/double-time interpretations, or use the built-in tap-tempo tool.
+A full-stack BPM and musical-key analyzer built for music producers, DJs, and music enthusiasts. Upload a track to estimate its tempo, detect its likely major/minor key, view its Camelot code for harmonic mixing, inspect tempo estimates across sections, or use the built-in tap-tempo tool.
 
 ## Tech stack & tools
 
@@ -69,6 +69,8 @@ Upload an audio file to estimate its tempo (BPM), view a heuristic rhythm-confid
 ## Features
 - Audio upload: WAV, MP3, FLAC, OGG, M4A/AAC (codec support depends on FFmpeg/libsndfile).
 - Server-side BPM estimation combining librosa beat tracking with overlapping 30-second section tempograms.
+- Musical-key estimation using harmonic/percussive separation, CQT chroma features, and Krumhansl-Kessler key profiles.
+- Major/minor key result, Camelot wheel notation, alternative key estimates, and a separate heuristic key-confidence indicator.
 - Leading/trailing silence trimming before tempo estimation.
 - Robust median aggregation across track sections to reduce intro, breakdown, and outro bias.
 - Section-level tempo estimates and a tempo-stability indicator.
