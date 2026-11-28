@@ -85,8 +85,8 @@ export default function App() {
       <section className="hero">
         <div className="hero-copy">
           <div className="pill"><Activity size={13} /> BUILT FOR MUSIC MAKERS</div>
-          <h1>Find the pulse.<br /><span>Know your BPM.</span></h1>
-          <p>Drop in a track and get a tempo estimate in seconds. Made for producers, DJs and anyone who feels the rhythm.</p>
+          <h1>Find the pulse.<br /><span>Know your BPM + key.</span></h1>
+          <p>Drop in a track to detect its tempo and musical key, with a Camelot code for harmonic mixing. Made for producers and DJs.</p>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
@@ -132,20 +132,27 @@ export default function App() {
           {previewUrl && <div className="audio-preview"><div className="preview-label"><AudioLines size={15} /> AUDIO PREVIEW</div><audio controls src={previewUrl} /></div>}
 
           <button className="analyze-button" disabled={!file || loading} onClick={detect}>
-            {loading ? <><LoaderCircle className="spin" size={18} /> ANALYZING TRACK...</> : <><Activity size={18} /> DETECT BPM <span>↗</span></>}
+            {loading ? <><LoaderCircle className="spin" size={18} /> ANALYZING TRACK...</> : <><Activity size={18} /> DETECT BPM + KEY <span>↗</span></>}
           </button>
 
           {error && <div className="error-message"><AlertCircle size={17} /> {error}</div>}
 
           {result && (
             <section className="result-card" aria-live="polite">
-              <div className="result-top"><div><p className="eyebrow">ANALYSIS COMPLETE</p><h2>Tempo detected</h2></div><span className="success-tag"><CheckCircle2 size={14} /> COMPLETE</span></div>
+              <div className="result-top"><div><p className="eyebrow">ANALYSIS COMPLETE</p><h2>Track analysis</h2></div><span className="success-tag"><CheckCircle2 size={14} /> COMPLETE</span></div>
               <div className="bpm-display"><strong>{result.bpm.toFixed(1)}</strong><span>BPM</span></div>
+              <div className="key-result">
+                <div className="key-main"><span>DETECTED MUSICAL KEY</span><strong>{result.key_name}</strong><small>{result.mode === "major" ? "Major scale" : "Minor scale"}</small></div>
+                <div className="camelot-badge"><span>CAMELOT</span><strong>{result.camelot}</strong><small>Harmonic mixing</small></div>
+                <div className="key-confidence"><span>KEY CONFIDENCE*</span><strong>{Math.round(result.key_confidence * 100)}%</strong></div>
+              </div>
               <div className="result-meta">
                 <div><span>TRACK LENGTH</span><strong>{formatDuration(result.duration_seconds)}</strong></div>
                 <div><span>TEMPO STABILITY*</span><strong>{Math.round((result.tempo_stability ?? result.confidence) * 100)}%</strong></div>
               </div>
               <div className="confidence-track"><i style={{ width: `${result.confidence * 100}%` }} /></div>
+              <p className="alternative-title">ALTERNATIVE KEY ESTIMATES</p>
+              <div className="alternatives">{result.key_alternatives.map((item) => <span key={item.key_name}>{item.key_name} <small>{item.camelot}</small></span>)}</div>
               <p className="alternative-title">HALF / DOUBLE-TIME OPTIONS</p>
               <div className="alternatives">{result.alternatives.map((bpm) => <span key={bpm} className={bpm === result.bpm ? 'active' : ''}>{bpm.toFixed(1)} <small>BPM</small></span>)}</div>
               {result.section_tempos && result.section_tempos.length > 0 && (
@@ -154,7 +161,7 @@ export default function App() {
                   <div className="alternatives">{result.section_tempos.map((bpm, index) => <span key={index}>{bpm.toFixed(1)} <small>BPM</small></span>)}</div>
                 </>
               )}
-              <p className="result-footnote">*Tempo stability measures how consistently the sections agree; it is not a probability of correctness. {result.note}</p>
+              <p className="result-footnote">*Tempo stability and key confidence are heuristic indicators, not probabilities. {result.note} {result.key_note}</p>
             </section>
           )}
         </section>
@@ -164,9 +171,9 @@ export default function App() {
           <section className="info-card">
             <div className="info-icon"><Activity size={19} /></div>
             <h3>How it works</h3>
-            <p>Your audio is analyzed by a tempo-estimation algorithm that looks for repeating rhythmic patterns and beat intervals.</p>
+            <p>The analyzer studies rhythmic patterns for BPM and harmonic pitch-class content for a likely musical key. The Camelot code helps you find harmonically compatible tracks.</p>
             <div className="info-divider" />
-            <div className="info-row"><span>ENGINE</span><strong>Librosa</strong></div>
+            <div className="info-row"><span>ENGINE</span><strong>Librosa · CQT</strong></div>
             <div className="info-row"><span>PROCESSING</span><strong>FastAPI</strong></div>
             <div className="info-row"><span>INTERFACE</span><strong>React + TS</strong></div>
           </section>
