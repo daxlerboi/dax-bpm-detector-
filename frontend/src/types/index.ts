@@ -13,8 +13,8 @@ export interface AnalysisResult {
   alternatives: number[]
   section_tempos?: number[]
   tempo_stability?: number
-  key: string
-  mode: 'major' | 'minor'
+  key: string | null
+  mode: 'major' | 'minor' | 'unknown'
   key_name: string
   camelot: string
   key_confidence: number
