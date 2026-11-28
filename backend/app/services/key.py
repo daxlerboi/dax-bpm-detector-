@@ -31,7 +31,7 @@ def _unknown_key(note: str = "Not enough harmonic information for a reliable key
         "camelot": "—",
         "key_confidence": 0.0,
         "key_alternatives": [],
-        "key_method": "harmonic CQT chroma + Krumhansl-Kessler profiles",
+        "key_method": f"harmonic {chroma_method} chroma + Krumhansl-Kessler profiles",
         "key_note": note,
     }
 
@@ -54,6 +54,7 @@ def analyze_key(y: np.ndarray, sr: int = SAMPLE_RATE) -> dict:
 
     try:
         harmonic, _ = librosa.effects.hpss(y)
+        chroma_method = "CQT"
         try:
             chroma = librosa.feature.chroma_cqt(
                 y=harmonic,
@@ -64,6 +65,7 @@ def analyze_key(y: np.ndarray, sr: int = SAMPLE_RATE) -> dict:
             )
         except Exception:
             # STFT chroma is a lower-cost fallback for unusual or difficult audio.
+            chroma_method = "STFT fallback"
             chroma = librosa.feature.chroma_stft(
                 y=harmonic,
                 sr=sr,
