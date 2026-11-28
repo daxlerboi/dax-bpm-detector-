@@ -1,5 +1,15 @@
 # Dax BPM Detector
 
+<p align="left">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" alt="React 18" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite 6" />
+  <img src="https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5.6" />
+  <img src="https://img.shields.io/badge/Python-3.10--3.12-3776AB?logo=python&logoColor=white" alt="Python 3.10 to 3.12" />
+  <img src="https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Librosa-Audio%20Analysis-FF6F00" alt="Librosa" />
+  <img src="https://img.shields.io/badge/Pytest-Testing-0A9EDC?logo=pytest&logoColor=white" alt="Pytest" />
+</p>
+
 A full-stack audio tempo detector built for music producers, DJs, and music enthusiasts. Upload a track to estimate its BPM, inspect tempo estimates across sections, compare half-time/double-time interpretations, or use the built-in tap-tempo tool.
 
 ## Tech stack & tools
